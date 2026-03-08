@@ -1,0 +1,680 @@
+@import "tailwindcss";
+
+/* ================================================================
+   CAMPUS-FOR-HIRE — DESIGN SYSTEM
+   ================================================================
+   All visual styling flows from the CSS variables below.
+   To rebrand or retheme, just change the variable values.
+   Every color, radius, shadow, and font references these tokens.
+   ================================================================ */
+
+:root,
+[data-theme="dark"] {
+  /* ── Background Scale (dark → light) ────────────────────────── */
+  --bg-base:       #080808;
+  --bg-surface:    #111111;
+  --bg-elevated:   #1a1a1a;
+  --bg-overlay:    #222222;
+
+  /* ── Text Scale (bright → dim) ──────────────────────────────── */
+  --text-primary:   #f5f5f5;
+  --text-secondary: #a0a0a0;
+  --text-muted:     #5a5a5a;
+  --text-inverse:   #080808;
+
+  /* ── Brand / Accent ─────────────────────────────────────────── */
+  --accent:         #c9a84c;
+  --accent-hover:   #d4b85c;
+  --accent-subtle:  rgba(201, 168, 76, 0.12);
+  --accent-glow:    rgba(201, 168, 76, 0.20);
+
+  /* ── Borders ────────────────────────────────────────────────── */
+  --border-default: #1f1f1f;
+  --border-hover:   #333333;
+  --border-active:  var(--accent);
+
+  /* ── Functional Colors ──────────────────────────────────────── */
+  --destructive:    #e5484d;
+  --success:        #30a46c;
+  --warning:        var(--accent);
+  --info:           #3b82f6;
+
+  /* ── Input ──────────────────────────────────────────────────── */
+  --input-bg:       #0d0d0d;
+
+  /* ── Ring / Focus ───────────────────────────────────────────── */
+  --ring-color:     var(--accent);
+
+  /* ── Radii ──────────────────────────────────────────────────── */
+  --radius-sm:    6px;
+  --radius-md:    10px;
+  --radius-lg:    14px;
+  --radius-xl:    20px;
+  --radius-2xl:   24px;
+  --radius-full:  9999px;
+
+  /* ── Shadows ────────────────────────────────────────────────── */
+  --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md:    0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg:    0 8px 28px rgba(0, 0, 0, 0.5);
+  --shadow-glow:  0 0 20px var(--accent-glow);
+
+  /* ── Hero-section (used in landing page) ────────────────────── */
+  --hero-bg:                #0a0a0a;
+  --hero-border:            #1f1f1f;
+  --hero-badge-bg:          white;
+  --hero-badge-text:        black;
+  --hero-subtitle-text:     #707070;
+  --hero-login-bg:          #1a1a1a;
+  --hero-login-border:      #2e2e2e;
+  --hero-login-text:        white;
+  --hero-cta-bg:            white;
+  --hero-cta-text:          black;
+  --hero-title-text:        white;
+  --hero-progress-track:    #252525;
+  --hero-progress-fill:     white;
+  --hero-dot-glow:          rgba(255,255,255,0.35);
+  --hero-card-bg:           white;
+  --hero-card-text:         black;
+  --hero-card-subtitle:     #4b5563;
+  --hero-card-btn-bg:       black;
+  --hero-card-btn-text:     white;
+  --hero-action-border:     #2e2e2e;
+  --hero-action-text:       white;
+  --hero-action-hover:      #1a1a1a;
+  --hero-bottom-border:     #1a1a1a;
+  --hero-grid-line:         rgba(255,255,255,0.04);
+
+  /* ── Glass Card ─────────────────────────────────────────────── */
+  --glass-bg:         rgba(17, 17, 17, 0.85);
+
+  /* ── Dot Grid ───────────────────────────────────────────────── */
+  --dot-grid-color:   rgba(255, 255, 255, 0.025);
+
+  /* ── Color Scheme ───────────────────────────────────────────── */
+  --color-scheme:     dark;
+
+  /* ── Section Hero Gradient ────────────────────────────────────── */
+  --section-hero-gradient: radial-gradient(circle at top left, var(--accent-subtle), transparent 30%), linear-gradient(135deg, #101010, #080808);
+  --section-hero-side:     linear-gradient(180deg, var(--accent-glow), transparent);
+
+  /* ── Subtle overlays (used by inline Tailwind classes) ──────── */
+  --subtle-overlay:       rgba(255,255,255,0.02);
+  --subtle-overlay-2:     rgba(255,255,255,0.03);
+  --subtle-overlay-3:     rgba(255,255,255,0.05);
+  --subtle-border:        rgba(255,255,255,0.08);
+  --subtle-border-2:      rgba(255,255,255,0.10);
+  --icon-overlay:         rgba(0,0,0,0.25);
+  --icon-overlay-heavy:   rgba(0,0,0,0.30);
+  --progress-track-bg:    rgba(255,255,255,0.05);
+
+  /* ── Tailwind Token Mapping (DO NOT remove — Tailwind reads these) */
+  --background:           var(--bg-base);
+  --foreground:           var(--text-primary);
+  --card:                 var(--bg-surface);
+  --card-foreground:      var(--text-primary);
+  --primary:              var(--accent);
+  --primary-foreground:   var(--text-inverse);
+  --secondary:            var(--bg-elevated);
+  --secondary-foreground: var(--text-secondary);
+  --muted:                var(--bg-elevated);
+  --muted-foreground:     var(--text-muted);
+  --accent-color:         var(--bg-overlay);
+  --accent-foreground:    var(--text-primary);
+  --border:               var(--border-default);
+  --input:                var(--input-bg);
+  --ring:                 var(--ring-color);
+}
+
+/* ================================================================
+   LIGHT THEME
+   ================================================================ */
+[data-theme="light"] {
+  /* ── Background Scale (light → dim) ─────────────────────────── */
+  --bg-base:       #f8f8f6;
+  --bg-surface:    #ffffff;
+  --bg-elevated:   #f0eeeb;
+  --bg-overlay:    #e6e4e0;
+
+  /* ── Text Scale (dark → light) ──────────────────────────────── */
+  --text-primary:   #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted:     #999999;
+  --text-inverse:   #ffffff;
+
+  /* ── Brand / Accent (darkened for readability on light bg) ──── */
+  --accent:         #9a7b2e;
+  --accent-hover:   #836820;
+  --accent-subtle:  rgba(154, 123, 46, 0.10);
+  --accent-glow:    rgba(154, 123, 46, 0.14);
+
+  /* ── Borders ────────────────────────────────────────────────── */
+  --border-default: #e2e0dc;
+  --border-hover:   #cbc8c2;
+  --border-active:  var(--accent);
+
+  /* ── Functional Colors ──────────────────────────────────────── */
+  --destructive:    #dc3545;
+  --success:        #1a8754;
+  --warning:        var(--accent);
+  --info:           #2563eb;
+
+  /* ── Input ──────────────────────────────────────────────────── */
+  --input-bg:       #ffffff;
+
+  /* ── Ring / Focus ───────────────────────────────────────────── */
+  --ring-color:     var(--accent);
+
+  /* ── Shadows ────────────────────────────────────────────────── */
+  --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md:    0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-lg:    0 8px 28px rgba(0, 0, 0, 0.10);
+  --shadow-glow:  0 0 20px var(--accent-glow);
+
+  /* ── Hero-section (landing page) ────────────────────────────── */
+  --hero-bg:                #f8f8f6;
+  --hero-border:            #e2e0dc;
+  --hero-badge-bg:          #1a1a1a;
+  --hero-badge-text:        #ffffff;
+  --hero-subtitle-text:     #777777;
+  --hero-login-bg:          #ffffff;
+  --hero-login-border:      #e2e0dc;
+  --hero-login-text:        #1a1a1a;
+  --hero-cta-bg:            #1a1a1a;
+  --hero-cta-text:          #ffffff;
+  --hero-title-text:        #1a1a1a;
+  --hero-progress-track:    #e2e0dc;
+  --hero-progress-fill:     #1a1a1a;
+  --hero-dot-glow:          rgba(0,0,0,0.12);
+  --hero-card-bg:           #ffffff;
+  --hero-card-text:         #1a1a1a;
+  --hero-card-subtitle:     #555555;
+  --hero-card-btn-bg:       #1a1a1a;
+  --hero-card-btn-text:     #ffffff;
+  --hero-action-border:     #e2e0dc;
+  --hero-action-text:       #1a1a1a;
+  --hero-action-hover:      #f0eeeb;
+  --hero-bottom-border:     #e2e0dc;
+  --hero-grid-line:         rgba(0,0,0,0.04);
+
+  /* ── Glass Card ─────────────────────────────────────────────── */
+  --glass-bg:         rgba(255, 255, 255, 0.85);
+
+  /* ── Dot Grid ───────────────────────────────────────────────── */
+  --dot-grid-color:   rgba(0, 0, 0, 0.03);
+
+  /* ── Color Scheme ───────────────────────────────────────────── */
+  --color-scheme:     light;
+
+  /* ── Section Hero Gradient (light variant) ──────────────────── */
+  --section-hero-gradient: radial-gradient(circle at top left, var(--accent-subtle), transparent 30%), linear-gradient(135deg, #ffffff, #f8f7f2);
+  --section-hero-side:     linear-gradient(180deg, var(--accent-glow), transparent);
+
+  /* ── Subtle overlays (inverted for light bg) ────────────────── */
+  --subtle-overlay:       rgba(0,0,0,0.02);
+  --subtle-overlay-2:     rgba(0,0,0,0.03);
+  --subtle-overlay-3:     rgba(0,0,0,0.04);
+  --subtle-border:        rgba(0,0,0,0.07);
+  --subtle-border-2:      rgba(0,0,0,0.09);
+  --icon-overlay:         rgba(0,0,0,0.06);
+  --icon-overlay-heavy:   rgba(0,0,0,0.08);
+  --progress-track-bg:    rgba(0,0,0,0.06);
+}
+
+/* ─── Tailwind v4 Theme Integration ───────────────────────────── */
+@theme inline {
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent-color);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+  --font-sans:  var(--font-poppins);
+  --font-mono:  var(--font-jetbrains-mono);
+  --font-serif: var(--font-playfair);
+}
+
+/* ─── Base Reset ──────────────────────────────────────────────── */
+* {
+  border-color: var(--border-default);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  color-scheme: var(--color-scheme);
+  font-family: var(--font-sans, 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle dot-grid overlay */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--dot-grid-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+
+/* ─── Section Hero Gradient (theme-aware) ─────────────────────── */
+.section-hero-gradient {
+  background: var(--section-hero-gradient);
+}
+.section-hero-side {
+  background: var(--section-hero-side);
+}
+
+/* ─── Animations ──────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.4s ease-out; }
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+/* ─── Page Base ───────────────────────────────────────────────── */
+.page-base {
+  position: relative;
+}
+
+/* ─── Cards ───────────────────────────────────────────────────── */
+.card-dark {
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-glass {
+  border: 1px solid var(--border-default);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-interactive {
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.card-interactive:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────── */
+.btn-accent {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: background 200ms ease, box-shadow 200ms ease, transform 150ms ease;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.btn-accent:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: border-color 200ms ease, background 200ms ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-elevated);
+}
+
+.btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Focus Ring (shared) ─────────────────────────────────────── */
+.btn-accent:focus-visible,
+.btn-outline:focus-visible,
+.input-dark:focus-visible,
+.nav-link:focus-visible,
+.link-glow:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+}
+
+/* ─── Inputs ──────────────────────────────────────────────────── */
+.input-dark {
+  border: 1px solid var(--border-default);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.input-dark::placeholder {
+  color: var(--text-muted);
+}
+
+.input-dark:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+  outline: none;
+}
+
+.input-dark option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* ─── Navigation ──────────────────────────────────────────────── */
+.nav-link {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
+}
+
+.nav-link:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-elevated);
+}
+
+.nav-active {
+  border-color: var(--accent) !important;
+  background: var(--accent-subtle) !important;
+}
+
+/* ─── Links ───────────────────────────────────────────────────── */
+.link-glow {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.link-glow:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Spinner ─────────────────────────────────────────────────── */
+.spinner-glow {
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* ─── Loading Pulse ───────────────────────────────────────────── */
+.pulse-card {
+  animation: subtlePulse 2.2s ease-in-out infinite;
+}
+
+/* ─── Typography Scale ────────────────────────────────────────── */
+.heading-xl {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.heading-lg {
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.heading-md {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.body-text {
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.7;
+}
+
+.text-micro {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ─── Gradient Text ───────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── Pill / Badge ────────────────────────────────────────────── */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--accent);
+  background: var(--accent-subtle);
+  color: var(--accent);
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  padding: 0.375rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* ─── Container ───────────────────────────────────────────────── */
+.container-main {
+  width: 100%;
+  max-width: 76rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── Noise Texture ───────────────────────────────────────────── */
+.noise-texture {
+  position: relative;
+}
+
+.noise-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.noise-texture > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .card-glass {
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive,
+  .btn-accent,
+  .btn-outline,
+  .input-dark,
+  .nav-link,
+  .link-glow {
+    transition: none;
+  }
+  .card-interactive:hover,
+  .btn-accent:hover {
+    transform: none;
+  }
+  .pulse-card {
+    animation: none;
+  }
+}
+
+/* Animation Keyframes */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 20px var(--accent-glow); }
+  50% { opacity: 1; box-shadow: 0 0 40px var(--accent-glow); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee-vertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Utility classes */
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-aurora {
+  background-size: 400% 400%;
+  animation: aurora 15s ease infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* ─── Light-theme specific overrides ──────────────────────────── */
+[data-theme="light"] .btn-accent:focus-visible,
+[data-theme="light"] .btn-outline:focus-visible,
+[data-theme="light"] .input-dark:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+}
+
+[data-theme="light"] .animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.04), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Smooth theme transitions */
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ─── Custom Wallpaper Background ───────────────────────────────
+   #ch-wallpaper-el is a real div injected into document.body.
+   It sits at z-index:0 (above body's normal-flow background, which
+   is painted in the block-level step, BELOW positioned elements).
+   App content is pushed to z-index:1 via body > div rule.
+   Surface CSS vars become semi-transparent (controlled by
+   --surface-alpha, set in JS) so the image bleeds through panels.
+──────────────────────────────────────────────────────────────── */
+
+/* App root div sits above the wallpaper element */
+html.ch-wallpaper body > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark theme — compound selector: only when html itself has data-theme="dark" */
+html.ch-wallpaper[data-theme="dark"] {
+  --bg-base:     rgba(8,  8,  8,  var(--surface-alpha, 0.85));
+  --bg-surface:  rgba(17, 17, 17, var(--surface-alpha, 0.85));
+  --bg-elevated: rgba(26, 26, 26, var(--surface-alpha, 0.85));
+  --bg-overlay:  rgba(34, 34, 34, var(--surface-alpha, 0.85));
+  --glass-bg:    rgba(17, 17, 17, var(--surface-alpha, 0.85));
+  --input-bg:    rgba(13, 13, 13, var(--surface-alpha, 0.85));
+}
+
+/* Light theme — compound selector: only when html itself has data-theme="light" */
+html.ch-wallpaper[data-theme="light"] {
+  --bg-base:     rgba(248, 248, 246, var(--surface-alpha, 0.85));
+  --bg-surface:  rgba(255, 255, 255, var(--surface-alpha, 0.85));
+  --bg-elevated: rgba(240, 238, 235, var(--surface-alpha, 0.85));
+  --bg-overlay:  rgba(230, 228, 224, var(--surface-alpha, 0.85));
+  --glass-bg:    rgba(255, 255, 255, var(--surface-alpha, 0.85));
+  --input-bg:    rgba(255, 255, 255, var(--surface-alpha, 0.85));
+}
